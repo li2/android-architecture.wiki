@@ -7,3 +7,5 @@ In part2, use `@ContributesAndroidInjector` **to simplify dagger graph**, [check
 > [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe), [part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0), [part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
 
 ![](https://cdn-images-1.medium.com/max/2000/1*KqjANMe67JfzRNp0-QQIEw.png)
+
+<script src="https://gist.github.com/li2/10eca156e554e533050d16735e320ac2.js"></script>
