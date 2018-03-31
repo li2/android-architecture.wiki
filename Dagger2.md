@@ -1,7 +1,5 @@
-- [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe)
-- [New Android Injector with Dagger 2 — part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0)
-- [New Android Injector with Dagger 2 — part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
-- [Sample project explains Dependency Injection in Android using dagger-android framework.](https://github.com/iammert/dagger-android-injection)
-    * [commit: Simplified dagger injection with @ContributesAndroidInjector](https://github.com/iammert/dagger-android-injection/commit/5cf00f738751939b0d222e5da55e7f4384fa5798)
+The above 3 articles introduce how to use Dagger2 in a real Android App Project. In part1, to attach activities/fragments to dagger graph, it create a lot boilerplate classes and needs a lot repetitive tasks, so is too complicated, so no need to follow part1. In part2, use `@ContributesAndroidInjector` to simplify dagger graph, [check this commit for details](https://github.com/iammert/dagger-android-injection/commit/5cf00f738751939b0d222e5da55e7f4384fa5798)
+
+> [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe), [part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0), [part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
 
 ![](https://cdn-images-1.medium.com/max/2000/1*KqjANMe67JfzRNp0-QQIEw.png)
