@@ -8,5 +8,7 @@ In part2, use `@ContributesAndroidInjector` **to simplify dagger graph**, [check
 
 ![](https://cdn-images-1.medium.com/max/2000/1*KqjANMe67JfzRNp0-QQIEw.png)
 <script src="https://gist.github.com/li2/10eca156e554e533050d16735e320ac2.js"></script>
+
 [patch](https://gist.github.com/li2/10eca156e554e533050d16735e320ac2)
+
 [commit](https://github.com/li2/android-architecture/commit/d50d2532dd8c2f005dbcd92b4f753b5a4f37fee0)
