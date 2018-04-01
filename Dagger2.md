@@ -69,6 +69,24 @@ public class ArticleListFragmentModule {
      }
 ```
 
+
+## Remove the parameters of constructor which the fields can be injected. [commit](https://github.com/li2/android-architecture/commit/972dac1e2b96518afc66fae5329414fc1c69216a)
+
+**simplify**
+
+```diff
+ public class ArticleListViewModelFactory extends ViewModelProvider.NewInstanceFactory {
+-    private final DemoRepository mRepository;
++    @Inject
++    DemoRepository mRepository;
+ 
+     @Inject
+-    public ArticleListViewModelFactory(DemoRepository repository) {
+-        mRepository = repository;
++    public ArticleListViewModelFactory() {
+     }
+```
+
 ## Refer
 
 The following 3 articles introduce how to use Dagger2 in a real Android App Project.
