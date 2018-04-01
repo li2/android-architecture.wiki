@@ -260,20 +260,19 @@ public class AppModule {
 
 ## Refer
 
-The following 3 articles introduce how to use Dagger2 in a real Android App Project.
+- [Official Dagger User's Guide](https://google.github.io/dagger/users-guide)
 
-In part1, to attach activities/fragments to dagger graph, it create a lot boilerplate classes and needs a lot repetitive tasks, so is too complicated, so just walk through part1.
+- [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe), [part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0), [part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
+    > In part1, to attach activities/fragments to dagger graph, it create a lot boilerplate classes and needs a lot repetitive tasks, so is too complicated, so just walk through part1.
+    > 
+    > In part2, use `@ContributesAndroidInjector` **to simplify dagger graph**, [check this commit for details](https://github.com/iammert/dagger-android-injection/commit/5cf00f738751939b0d222e5da55e7f4384fa5798)
+    > 
+    > In part3, use `DaggerActivity`, `DaggerFragment`, `DaggerApplication` to reduce boilerplate in your Activity/Fragment/Application, use `AndroidInjector<T>` in your dagger components to reduce boilerplate too.
 
-In part2, use `@ContributesAndroidInjector` **to simplify dagger graph**, [check this commit for details](https://github.com/iammert/dagger-android-injection/commit/5cf00f738751939b0d222e5da55e7f4384fa5798)
+- [Github/codepath Wiki page: Dependency Injection with Dagger 2](https://github.com/codepath/android_guides/wiki/Dependency-Injection-with-Dagger-2)
 
-In part3, use `DaggerActivity`, `DaggerFragment`, `DaggerApplication` to reduce boilerplate in your Activity/Fragment/Application, use `AndroidInjector<T>` in your dagger components to reduce boilerplate too.
+- [JANISHAR ALI: Introduction to Dagger 2, Using Dependency Injection in Android: Part 2](https://blog.mindorks.com/introduction-to-dagger-2-using-dependency-injection-in-android-part-2-b55857911bcd)
 
-> [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe), [part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0), [part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
+- [Eugene Matsyuk: Dagger 2. Part I. Basic principles, graph dependencies, scopes.](https://android.jlelse.eu/dagger-2-part-i-basic-principles-graph-dependencies-scopes-3dfd032ccd82)
 
-[Github/codepath Wiki page: Dependency Injection with Dagger 2](https://github.com/codepath/android_guides/wiki/Dependency-Injection-with-Dagger-2)
-
-[JANISHAR ALI: Introduction to Dagger 2, Using Dependency Injection in Android: Part 2](https://blog.mindorks.com/introduction-to-dagger-2-using-dependency-injection-in-android-part-2-b55857911bcd)
-
-[Eugene Matsyuk: Dagger 2. Part I. Basic principles, graph dependencies, scopes.](https://android.jlelse.eu/dagger-2-part-i-basic-principles-graph-dependencies-scopes-3dfd032ccd82)
-
-[神兵利器Dagger2](https://zhuanlan.zhihu.com/p/24454466)
+- [神兵利器Dagger2](https://zhuanlan.zhihu.com/p/24454466)
