@@ -172,3 +172,11 @@ In part2, use `@ContributesAndroidInjector` **to simplify dagger graph**, [check
 In part3, use `DaggerActivity`, `DaggerFragment`, `DaggerApplication` to reduce boilerplate in your Activity/Fragment/Application, use `AndroidInjector<T>` in your dagger components to reduce boilerplate too.
 
 > [New Android Injector with Dagger 2 — part 1](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-1-8baa60152abe), [part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0), [part 3](https://android.jlelse.eu/new-android-injector-with-dagger-2-part-3-fe3924df6a89)
+
+[Github/codepath Wiki page: Dependency Injection with Dagger 2](https://github.com/codepath/android_guides/wiki/Dependency-Injection-with-Dagger-2)
+
+[JANISHAR ALI: Introduction to Dagger 2, Using Dependency Injection in Android: Part 2](https://blog.mindorks.com/introduction-to-dagger-2-using-dependency-injection-in-android-part-2-b55857911bcd)
+
+[Eugene Matsyuk: Dagger 2. Part I. Basic principles, graph dependencies, scopes.](https://android.jlelse.eu/dagger-2-part-i-basic-principles-graph-dependencies-scopes-3dfd032ccd82)
+
+[神兵利器Dagger2](https://zhuanlan.zhihu.com/p/24454466)
