@@ -87,7 +87,7 @@ public class ArticleListFragmentModule {
      }
 ```
 
-This is another good code snippet to show the advantage of dagger. With dagger, we can simplify the constructor to a default one without any parameters, any parameters which need to be initialized in constructor, just `@Inject` it. If we need to provide a singleton instance, just `@Singleton` it, instead of using a `static` filed to hold the instance.
+This is another good code snippet to show the advantage of dagger. With dagger, we can simplify the constructor to a default one without any parameters. The fields which need to be initialized in constructor, just `@Inject` it. If we need to provide a singleton instance, just `@Singleton` it, instead of using a `static` filed to hold the instance.
 
 > One of three types of dependency injection, [WIKI- Constructor injection](https://en.wikipedia.org/wiki/Dependency_injection#Constructor_injection): This method requires the client to provide a parameter in a constructor for the dependency.
 >
@@ -112,8 +112,7 @@ public class DemoRepository {
 +    Context mContext;
 +
      private RateLimiter<String> repoListRateLimit = new RateLimiter<>(2, TimeUnit.MINUTES);
- 
-     @Inject
+
 -    public DemoRepository(
 -            Context context, ArticleDao articleDao, DemoWebService demoWebService, AppExecutors executors) {
 -        mContext = context;
@@ -134,6 +133,7 @@ public class DemoRepository {
 -            }
 -        }
 -        return sInstance;
++    @Inject
 +    public DemoRepository(){
      }
 ```
