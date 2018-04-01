@@ -87,7 +87,7 @@ public class ArticleListFragmentModule {
      }
 ```
 
-This is another good code snippet to show the advantage of dagger. With dagger, we can simplify the constructor to a default one without any parameters. The fields which need to be initialized in constructor, just `@Inject` it. If we need to provide a singleton instance, just `@Singleton` it, instead of using a `static` filed to hold the instance.
+This is another good code snippet to show the advantage of dagger. With dagger, we can simplify the constructor to a default one without any parameters. The fields which need to be initialized in constructor, just `@Inject` it. If we need to provide a singleton instance, just `@Singleton` it, **instead of using a `static` filed to hold the instance.**
 
 > One of three types of dependency injection, [WIKI- Constructor injection](https://en.wikipedia.org/wiki/Dependency_injection#Constructor_injection): This method requires the client to provide a parameter in a constructor for the dependency.
 >
@@ -156,6 +156,10 @@ public class AppModule {
 +    }
 }
 ```
+
+## Consider Dependency Inject whenever you want to use keyword `new` | [commit](https://github.com/li2/android-architecture/commit/e510c7f413c1483c93ef6b0aec6c7259e68bd1a6)
+
+> cannot be provided without an @Inject constructor or from an @Provides-annotated method.
 
 ## Refer
 
