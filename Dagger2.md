@@ -138,6 +138,24 @@ public class DemoRepository {
      }
 ```
 
+## Provide dependency for Configurable objects must be configured! | [commit](https://github.com/li2/android-architecture/commit/5ca31cc63b8561fd67d46664a0fe5a749cdacdc8)
+
+But sometimes the object need to be configured, for example, it needs exactly integer instead of another instance:
+
+```diff
+public class DemoRepository {
+-    private RateLimiter<String> repoListRateLimit = new RateLimiter<>(2, TimeUnit.MINUTES);
++    @Inject
++    RateLimiter<String> repoListRateLimit;
+}
+
+public class AppModule {
++    @Provides
++    RateLimiter<String> provideRateLimiter() {
++        return new RateLimiter<>(2, TimeUnit.MINUTES);
++    }
+}
+```
 
 ## Refer
 
