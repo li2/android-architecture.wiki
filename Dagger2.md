@@ -1,10 +1,107 @@
 ![](https://cdn-images-1.medium.com/max/2000/1*KqjANMe67JfzRNp0-QQIEw.png)
 > image from [Mert Şimşek: New Android Injector with Dagger 2 — part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0)
 
-## Injecting Activity objects
+## Injecting Activity objects | [commit](https://github.com/li2/android-architecture/commit/d50d2532dd8c2f005dbcd92b4f753b5a4f37fee0)
 
-[commit](https://github.com/li2/android-architecture/commit/d50d2532dd8c2f005dbcd92b4f753b5a4f37fee0)
+```diff
 
+-public class DemoApplication extends Application {
++public class DemoApplication extends DaggerApplication {
++
++    @Override
++    protected AndroidInjector<? extends DaggerApplication> applicationInjector() {
++        AppComponent appComponent = DaggerAppComponent.builder().application(this).build();
++        appComponent.inject(this);
++        return appComponent;
++    }
+
+
++/**
++ * Android apps have one application class. That is why we have one application component.
++ * This component is responsible for providing application scope instances (eg. OkHttp, Database, SharedPrefs.).
++ * This Component is root of our dagger graph. Application component is providing 3 module in our app:
++ *
++ *     - {@link AndroidInjectionModule} We didn't create this. It is an internal class in Dagger 2.10.
++ *           Provides our activities and fragments with given module,
++ *           to ensure that all bindings necessary for these base types are available.
++ *
++ *     - {@link ActivityBuilder} We created this module and map all our activities here.
++ *
++ *     - {@link AppModule} We created this module to provide retrofit, persistence db, shared pref etc here.
++ */
++@Singleton
++@Component(modules = {
++        AndroidSupportInjectionModule.class,
++        AppModule.class,
++        ActivityBuilder.class,
++})
++public interface AppComponent extends AndroidInjector<DaggerApplication> {
++
++    void inject(DemoApplication app);
++
++    @Override
++    void inject(DaggerApplication instance);
++
++    @Component.Builder
++    interface Builder {
++        @BindsInstance
++        Builder application(Application application);
++        AppComponent build();
++    }
++}
+
+
++/**
++ * We provide retrofit, OKHttp, persistence db, shared pref etc here.
++ * There is an important detail here. We have to add our sub-components to AppModule.
++ * So our dagger graph will understand that.
++ */
++@Module
++public class AppModule {
++    @Provides
++    @Singleton
++    Context provideContext(Application application) {
++        return application;
++    }
++}
+
+
++/**
++ * This is a given module to dagger.
++ * We map ALL our activities here, then Dagger knows our activities in compile time.
++ */
++@Module
++public abstract class ActivityBuilder {
++
++    @ContributesAndroidInjector(modules = ArticleDetailActivityModule.class)
++    abstract ArticleDetailActivity bindArticleDetailActivity();
++}
+
+
++/**
++ * This module provides the activity related instances.
++ */
++@Module
++public class ArticleDetailActivityModule {
++
++    @Provides
++    ArticleDetailViewModel provideArticleDetailViewModel(ArticleDetailActivity activity, ArticleDetailViewModelFactory factory) {
++        return ViewModelProviders.of(activity, factory).get(ArticleDetailViewModel.class);
++    }
++}
+
+
+-public class ArticleDetailActivity extends AppCompatActivity {
++public class ArticleDetailActivity extends DaggerAppCompatActivity {
+-    private ArticleDetailViewModel mViewModel;
++    // error: Dagger does not support injection into private fields
++    @Inject
++    ArticleDetailViewModel mViewModel;
+ 
+-        ArticleDetailViewModelFactory factory = InjectorUtils.provideArticleDetailViewModelFactory(this);
+-        mViewModel = ViewModelProviders.of(this, factory).get(ArticleDetailViewModel.class);
+         mViewModel.getArticle(mArticleId).observe(this, article -> {
+```
 
 ## Injecting Fragment objects | [commit](https://github.com/li2/android-architecture/commit/debea7d605bde63b8bcf40e9a2d3aa149d23d652)
 
