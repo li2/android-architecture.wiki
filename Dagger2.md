@@ -1,5 +1,5 @@
 ![](https://cdn-images-1.medium.com/max/2000/1*KqjANMe67JfzRNp0-QQIEw.png)
-
+> image from [Mert Şimşek: New Android Injector with Dagger 2 — part 2](https://medium.com/@iammert/new-android-injector-with-dagger-2-part-2-4af05fd783d0)
 
 ## Injecting Activity objects
 
