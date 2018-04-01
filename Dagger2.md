@@ -45,6 +45,30 @@
 - Configurable objects must be configured!
 
 
+## Add @Inject to constructor to provide dependency, instead of defining an unnecessary @Provides annotation [commit](https://github.com/li2/android-architecture/commit/e721b1a398f2e48b4147a9f289327585470ecf8c)
+
+Because `@Inject`-annotated constructor works here !
+
+```diff
+@Module 
+public class ArticleListFragmentModule {
+     ArticleListFragmentViewModel provideArticleListFragmentViewModel(ArticleListFragment fragment, ArticleListViewModelFactory factory) {
+         return ViewModelProviders.of(fragment, factory).get(ArticleListFragmentViewModel.class);
+     }
+-    @Provides
+-    ArticleListViewModelFactory provideArticleListViewModelFactory(Context context, DemoRepository repository) {
+-        return new ArticleListViewModelFactory(repository);
+-    }
+ }
+
+ public class ArticleListViewModelFactory extends ViewModelProvider.NewInstanceFactory {
+     private final DemoRepository mRepository;
++    @Inject
+     public ArticleListViewModelFactory(DemoRepository repository) {
+         mRepository = repository;
+     }
+```
+
 ## Refer
 
 The following 3 articles introduce how to use Dagger2 in a real Android App Project.
