@@ -6,7 +6,7 @@
 [commit](https://github.com/li2/android-architecture/commit/d50d2532dd8c2f005dbcd92b4f753b5a4f37fee0)
 
 
-## Injecting Fragment objects [commit](https://github.com/li2/android-architecture/commit/debea7d605bde63b8bcf40e9a2d3aa149d23d652)
+## Injecting Fragment objects | [commit](https://github.com/li2/android-architecture/commit/debea7d605bde63b8bcf40e9a2d3aa149d23d652)
 
 1. its host Activity extends `DaggerAppCompatActivity`;
 2. it extends `DaggerFragment`;
@@ -45,7 +45,7 @@
 - Configurable objects must be configured!
 
 
-## Add @Inject to constructor to provide dependency, instead of defining an unnecessary @Provides annotation [commit](https://github.com/li2/android-architecture/commit/e721b1a398f2e48b4147a9f289327585470ecf8c)
+## Add @Inject to constructor to provide dependency, instead of defining an unnecessary @Provides annotation | [commit](https://github.com/li2/android-architecture/commit/e721b1a398f2e48b4147a9f289327585470ecf8c)
 
 Because `@Inject`-annotated constructor works here !
 
@@ -70,7 +70,7 @@ public class ArticleListFragmentModule {
 ```
 
 
-## Remove the parameters of constructor which the fields can be injected. [commit](https://github.com/li2/android-architecture/commit/972dac1e2b96518afc66fae5329414fc1c69216a)
+## Remove the parameters of constructor which the fields can be injected | [commit](https://github.com/li2/android-architecture/commit/972dac1e2b96518afc66fae5329414fc1c69216a) | [commit](https://github.com/li2/android-architecture/commit/4640244054ca9365758abfa42fa17a63b6a14635)
 
 **simplify**
 
@@ -86,6 +86,58 @@ public class ArticleListFragmentModule {
 +    public ArticleListViewModelFactory() {
      }
 ```
+
+This is another good code snippet to show the advantage of dagger. With dagger, we can simplify the constructor to a default one without any parameters, any parameters which need to be initialized in constructor, just `@Inject` it. If we need to provide a singleton instance, just `@Singleton` it, instead of using a `static` filed to hold the instance.
+
+> One of three types of dependency injection, [WIKI- Constructor injection](https://en.wikipedia.org/wiki/Dependency_injection#Constructor_injection): This method requires the client to provide a parameter in a constructor for the dependency.
+>
+> A class contains constructors that are invoked to create objects from the class blueprint. [Java Doc - Providing Constructors for Your Classes](https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html)
+
+```diff
+@Singleton
+public class DemoRepository { 
+-    private static final Object LOCK = new Object();
+-    private static DemoRepository sInstance;
+-    private final ArticleDao mArticleDao;
+-    private final DemoWebService mDemoWebService;
+-    private final AppExecutors mExecutors;
+-    private final Context mContext;
++    @Inject
++    ArticleDao mArticleDao;
++    @Inject
++    DemoWebService mDemoWebService;
++    @Inject
++    AppExecutors mExecutors;
++    @Inject
++    Context mContext;
++
+     private RateLimiter<String> repoListRateLimit = new RateLimiter<>(2, TimeUnit.MINUTES);
+ 
+     @Inject
+-    public DemoRepository(
+-            Context context, ArticleDao articleDao, DemoWebService demoWebService, AppExecutors executors) {
+-        mContext = context;
+-        mArticleDao = articleDao;
+-        mDemoWebService = demoWebService;
+-        mExecutors = executors;
+-    }
+-
+-    public synchronized static DemoRepository getInstance(
+-            Context context, ArticleDao articleDao, DemoWebService demoWebService, AppExecutors executors) {
+-        Log.d(LOG_TAG, "Getting the repository");
+-        if (sInstance == null) {
+-            synchronized (LOCK) {
+-                if (sInstance == null) {
+-                    sInstance = new DemoRepository(context, articleDao, demoWebService, executors);
+-                    Log.d(LOG_TAG, "Made new repository");
+-                }
+-            }
+-        }
+-        return sInstance;
++    public DemoRepository(){
+     }
+```
+
 
 ## Refer
 
